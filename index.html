@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Reference Guide</title>
+    <style>
+        /* Embedded CSS for dark theme and layout */
+        body {
+            margin: 0; 
+            font-family: Arial, sans-serif; 
+            background: #222; 
+            color: #eee; 
+            line-height: 1.6;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        nav {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            bottom: 0;
+            width: 220px;
+            background: #2b2b2b;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+        nav h2 {
+            color: #fff;
+            font-size: 16px;
+            margin: 10px 0 5px;
+        }
+        main {
+            margin: 60px 20px 20px 250px;
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #fff;
+            border-bottom: 1px solid #444;
+            padding-bottom: 4px;
+        }
+        h3 {
+            color: #ddd;
+            margin-top: 20px;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 10px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, monospace;
+        }
+        code .tag {
+            color: #8be9fd;
+            font-weight: bold;
+        }
+        code .attr {
+            color: #ffb86c;
+        }
+        code .val {
+            color: #50fa7b;
+        }
+        code .comment {
+            color: #6272a4;
+        }
+        /* Table styling for example */
+        table {
+            border-collapse: collapse;
+            margin: 10px 0;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #555;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML Reference Guide</h1>
+    </header>
+    <nav>
+        <h2>Basics</h2>
+        <a href="#doctype">&lt;!DOCTYPE&gt;</a>
+        <a href="#structure">Basic Structure</a>
+        <a href="#meta-tags">Meta Tags</a>
+        <a href="#utf8">What is UTF-8?</a>
+        <a href="#entities">Common Entities</a>
+        <h2>Document Tags</h2>
+        <a href="#html">&lt;html&gt;</a>
+        <a href="#head">&lt;head&gt;</a>
+        <a href="#title">&lt;title&gt;</a>
+        <a href="#link">&lt;link&gt;</a>
+        <a href="#script">&lt;script&gt;</a>
+        <h2>Text Content</h2>
+        <a href="#headings">Headings (h1-h6)</a>
+        <a href="#p">&lt;p&gt;</a>
+        <a href="#span">&lt;span&gt;</a>
+        <a href="#div">&lt;div&gt;</a>
+        <a href="#br">&lt;br&gt;</a>
+        <a href="#hr">&lt;hr&gt;</a>
+        <h2>Formatting</h2>
+        <a href="#strong">&lt;strong&gt;</a>
+        <a href="#em">&lt;em&gt;</a>
+        <a href="#mark">&lt;mark&gt;</a>
+        <a href="#small">&lt;small&gt;</a>
+        <a href="#sub">&lt;sub&gt;</a>
+        <a href="#sup">&lt;sup&gt;</a>
+        <a href="#code">&lt;code&gt;</a>
+        <a href="#pre">&lt;pre&gt;</a>
+        <a href="#blockquote">&lt;blockquote&gt;</a>
+        <h2>Lists</h2>
+        <a href="#ul">&lt;ul&gt;</a>
+        <a href="#ol">&lt;ol&gt;</a>
+        <a href="#li">&lt;li&gt;</a>
+        <h2>Links & Media</h2>
+        <a href="#a">&lt;a&gt;</a>
+        <a href="#img">&lt;img&gt;</a>
+        <a href="#figure">&lt;figure&gt;</a>
+        <a href="#figcaption">&lt;figcaption&gt;</a>
+        <h2>Tables</h2>
+        <a href="#table">&lt;table&gt;</a>
+        <a href="#tr">&lt;tr&gt;</a>
+        <a href="#td">&lt;td&gt;</a>
+        <a href="#th">&lt;th&gt;</a>
+        <h2>Forms</h2>
+        <a href="#form">&lt;form&gt;</a>
+        <a href="#input">&lt;input&gt;</a>
+        <a href="#textarea">&lt;textarea&gt;</a>
+        <a href="#button">&lt;button&gt;</a>
+        <a href="#select">&lt;select&gt;</a>
+        <a href="#option">&lt;option&gt;</a>
+        <a href="#label">&lt;label&gt;</a>
+        <a href="#fieldset">&lt;fieldset&gt;</a>
+        <a href="#legend">&lt;legend&gt;</a>
+        <h2>Semantic</h2>
+        <a href="#header">&lt;header&gt;</a>
+        <a href="#nav">&lt;nav&gt;</a>
+        <a href="#main">&lt;main&gt;</a>
+        <a href="#section">&lt;section&gt;</a>
+        <a href="#article">&lt;article&gt;</a>
+        <a href="#aside">&lt;aside&gt;</a>
+        <a href="#footer">&lt;footer&gt;</a>
+        <h2>Other</h2>
+        <a href="#details">&lt;details&gt;</a>
+        <a href="#summary">&lt;summary&gt;</a>
+    </nav>
+    <main>
+        <!-- Foundational Concepts -->
+        <section id="doctype">
+            <h2>&lt;!DOCTYPE&gt;</h2>
+            <p>The <code>&lt;!DOCTYPE&gt;</code> declaration defines the document type and HTML version. It should be the very first line in an HTML document. For HTML5, use <code>&lt;!DOCTYPE html&gt;</code> which ensures modern browsers render the page in standards mode.</p>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span></code></pre>
+        </section>
+        <section id="structure">
+            <h2>Basic HTML Document Structure</h2>
+            <p>A basic HTML page structure includes the <code>&lt;html&gt;</code> root element, a <code>&lt;head&gt;</code> section with metadata and title, and a <code>&lt;body&gt;</code> section with content. The <code>&lt;html&gt;</code> tag often includes a <code>lang</code> attribute to specify the language.</p>
+            <p><strong>Example Skeleton:</strong></p>
+            <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <!-- Page content goes here -->
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+        </section>
+        <section id="meta-tags">
+            <h2>Meta Tags (in <code>&lt;head&gt;</code>)</h2>
+            <p>The <code>&lt;meta&gt;</code> tag provides metadata about the HTML document. Common metadata includes the character encoding, viewport settings for responsive design, page descriptions, author, and more. Meta tags go inside the <code>&lt;head&gt;</code> section.</p>
+            <ul>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code>: Declares the document's character encoding (UTF-8 is recommended).</li>
+                <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>: Ensures proper scaling on mobile devices (sets the viewport width to device width).</li>
+                <li><code>&lt;meta name="description" content="... "&gt;</code>: A brief page description for search engines and previews.</li>
+                <li><code>&lt;meta name="author" content="... "&gt;</code>: Specifies the author of the document.</li>
+            </ul>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"A sample HTML page"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"author"</span> <span class="attr">content</span>=<span class="val">"John Doe"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></code></pre>
+        </section>
+        <section id="utf8">
+            <h2>What is UTF-8?</h2>
+            <p>UTF-8 is a character encoding that can represent almost all characters in the world (including all Unicode characters) using one to four bytes. It's the most common encoding for web pages. Using <code>&lt;meta charset="UTF-8"&gt;</code> ensures your page displays characters (like emojis, symbols, international text) correctly.</p>
+        </section>
+        <section id="entities">
+            <h2>Common HTML Entities (Character References)</h2>
+            <p>HTML entities are used to represent special characters. For example, to display an ampersand or a less-than sign. Some common entities:</p>
+            <ul>
+                <li><code>&amp;nbsp;</code> (non-breaking space, a space that will not break into a new line)</li>
+                <li><code>&amp;amp;</code> (&amp;, ampersand)</li>
+                <li><code>&amp;lt;</code> (&lt;, less-than)</li>
+                <li><code>&amp;gt;</code> (&gt;, greater-than)</li>
+                <li><code>&amp;quot;</code> (" double quote)</li>
+                <li><code>&amp;apos;</code> (' single quote)</li>
+                <li><code>&amp;copy;</code> (© copyright symbol)</li>
+            </ul>
+            <p><strong>Example:</strong> Use <code>&amp;lt;</code> and <code>&amp;gt;</code> to display angle brackets, e.g., <code>&amp;lt;p&amp;gt;This is not a tag.&amp;lt;/p&amp;gt;</code></p>
+        </section>
+        <!-- Document Tags -->
+        <section id="html">
+            <h2>&lt;html&gt; Tag</h2>
+            <p>The <code>&lt;html&gt;</code> element is the root of an HTML document. It contains all other elements. It typically includes a <code>lang</code> attribute to specify the document language.</p>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;html&gt;</span>
+  <!-- Document content (head and body) -->
+<span class="tag">&lt;/html&gt;</span></code></pre>
+        </section>
+        <section id="head">
+            <h2>&lt;head&gt; Tag</h2>
+            <p>The <code>&lt;head&gt;</code> element contains metadata (data about data) for the document, such as <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code> for styles, and scripts. Content in <code>&lt;head&gt;</code> is not displayed as part of the page body.</p>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Example Page<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;meta charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></code></pre>
+        </section>
+        <section id="title">
+            <h2>&lt;title&gt; Tag</h2>
+            <p>The <code>&lt;title&gt;</code> element sets the title of the document, shown in the browser's title bar or tab. Each page should have a unique, descriptive title.</p>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;title&gt;</span>My Web Page<span class="tag">&lt;/title&gt;</span></code></pre>
+        </section>
+        <section id="link">
+            <h2>&lt;link&gt; Tag</h2>
+            <p>The <code>&lt;link&gt;</code> tag defines a link between the document and an external resource. It's most commonly used to link to external stylesheets or icons. It is a void (self-closing) tag and appears inside <code>&lt;head&gt;</code>.</p>
+            <p><strong>Example (linking a stylesheet):</strong></p>
+            <pre><code><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"styles.css"</span><span class="tag">&gt;</span></code></pre>
+        </section>
+        <section id="script">
+            <h2>&lt;script&gt; Tag</h2>
+            <p>The <code>&lt;script&gt;</code> tag is used to embed or reference JavaScript. It can include JavaScript code directly or via a <code>src</code> attribute pointing to an external file.</p>
+            <p><strong>Example (external script):</strong></p>
+            <pre><code><span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+        </section>
+        <!-- Text Content Tags -->
+        <section id="headings">
+            <h2>Headings (&lt;h1&gt; through &lt;h6&gt;)</h2>
+            <p>Heading tags define section headings. <code>&lt;h1&gt;</code> is the highest (most important) level heading, <code>&lt;h2&gt;</code> is the next, and so on down to <code>&lt;h6&gt;</code>. Use headings to structure content hierarchically.</p>
+            <p><strong>Example:</strong></p>
+            <h1>Heading Level 1</h1>
+            <h2>Heading Level 2</h2>
+            <h3>Heading Level 3</h3>
+            <h4>Heading Level 4</h4>
+            <h5>Heading Level 5</h5>
+            <h6>Heading Level 6</h6>
+            <pre><code><span class="tag">&lt;h1&gt;</span>Heading Level 1<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Heading Level 2<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>Heading Level 3<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;h4&gt;</span>Heading Level 4<span class="tag">&lt;/h4&gt;</span>
+<span class="tag">&lt;h5&gt;</span>Heading Level 5<span class="tag">&lt;/h5&gt;</span>
+<span class="tag">&lt;h6&gt;</span>Heading Level 6<span class="tag">&lt;/h6&gt;</span></code></pre>
+        </section>
+        <section id="p">
+            <h2>&lt;p&gt; Tag</h2>
+            <p>The <code>&lt;p&gt;</code> tag represents a paragraph of text. Browsers typically display paragraphs as blocks with a vertical margin.</p>
+            <p><strong>Example:</strong></p>
+            <pre><code><span class="tag">&lt;p&gt;</span>This is a paragraph of text. It will be displayed on its own line with some margin.<span class="tag">&lt;/p&gt;</span></code></pre>
+        </section>
+        <section id="br">
+            <h2>&lt;br&gt; Tag</h2>
+            <p>The <code>&lt;br&gt;</code> tag inserts a line break (carriage return) in text. It is a void element (no closing tag). Useful for poems, addresses, or text where a new line is needed without starting a new paragraph.</p>
+            <p><strong>Example:</strong></p>
+            <p>This is line one.<br>This is line two (after a line break).</p>
+            <pre><code><span class="tag">&lt;p&gt;</span>Line one.<span class="tag">&lt;br&gt;</span>
+Line two.<span class="tag">&lt;/p&gt;</span></code></pre>
+        </section>
+        <section id="hr">
+            <h2>&lt;hr&gt; Tag</h2>
+            <p>The <code>&lt;hr&gt;</code> tag creates a horizontal rule (thematic break), often used to separate content or sections. It is a void element.</p>
+            <p><strong>Example:</strong></p>
+            <p>Section above the line.<hr>Section below the line.</p>
+            <pre><code><span class="tag">&lt;p&gt;</span>Section above the line.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;hr&gt;</span>
+<span class="tag">&lt;p&gt;</span>Section below the line.<span class="tag">&lt;/p&gt;</span></code></pre>
+        </section>
+        <section id="span">
+            <h2>&lt;span&gt; Tag</h2>
+            <p>The <code>&lt;span&gt;</code> tag is an inline container used to mark up part of text for styling or scripting. It has no semantic meaning of its own, but you can apply styles or classes to it.</p>
+            <p><strong>Example:</strong></p>
+            <p>This is a <span style="color: #ffb86c;">highlighted</span> word inside a sentence.</p>
+            <pre><code><span class="tag">&lt;p&gt;</span>This is a <span class="tag">&lt;span</span> <span class="attr">style</span>=<span class="val">"color: #ffb86c;"</span><span class="tag">&gt;</span>highlighted<span class="tag">&lt;/span&gt;</span> word.<span class="tag">&lt;/p&gt;</span></code></pre>
+        </section>
+        <section id="div">
+            <h2>&lt;div&gt; Tag</h2>
+            <p>The <code>&lt;div&gt;</code> tag is a block-level container used to group other elements. It's often used as a generic container for styling (with CSS) or to organize content.</p>
+            <p><strong>Example:</strong></p>
+            <div style="background: #444; padding: 10px; margin: 10px 0;">
+                <p>This paragraph is inside a styled &lt;div&gt; container.</p>
+            </div>
+            <pre><code><span class="tag">&lt;div&gt;</span>
+  <span class="tag">&lt;p&gt;</span>This paragraph is inside a styled &lt;div&gt; container.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+        </section>
+        <!-- Formatting Tags -->
+        <section id="strong">
+            <h2>&lt;strong&gt; Tag</h2>
+            <p>The <code>&lt;strong&gt;</code> tag indicates that its contents have strong importance. By default, browsers render it in bold. It is semantic (indicates emphasis) unlike <code>&lt;b&gt;</code> which is purely presentational.</p>
+            <p><strong>Example:</strong> <strong>This text is important (strong).</strong></p>
+            <pre><code><span class="tag">&lt;strong&gt;</span>This text is important.<span class="tag">&lt;/strong&gt;</span></code></pre>
+        </section>
+        <section id="em">
+            <h2>&lt;em&gt; Tag</h2>
+            <p>The <code>&lt;em&gt;</code> tag denotes emphasized text, typically displayed in italics. It is semantic (implies stress emphasis), as opposed to <code>&lt;i&gt;</code> which is presentational only.</p>
+            <p><strong>Example:</strong> <em>This text is emphasized.</em></p>
+            <pre><code><span class="tag">&lt;em&gt;</span>This text is emphasized.<span class="tag">&lt;/em&gt;</span></code></pre>
+        </section>
+        <section id="mark">
+            <h2>&lt;mark&gt; Tag</h2>
+            <p>The <code>&lt;mark&gt;</code> tag highlights text. By default, browsers render it with a yellow background.</p>
+            <p><strong>Example:</strong> <mark>This text is marked (highlighted).</mark></p>
+            <pre><code><span class="tag">&lt;mark&gt;</span>This text is marked (highlighted).<span class="tag">&lt;/mark&gt;</span></code></pre>
+        </section>
+        <section id="small">
+            <h2>&lt;small&gt; Tag</h2>
+            <p>The <code>&lt;small&gt;</code> tag represents side-comments or small print (typically fine print). The content is usually rendered smaller than the surrounding text.</p>
+            <p><strong>Example:</strong> <small>This text is smaller (fine print).</small></p>
+            <pre><code><span class="tag">&lt;small&gt;</span>This text is smaller (fine print).<span class="tag">&lt;/small&gt;</span></code></pre>
+        </section>
+        <section id="sub">
+            <h2>&lt;sub&gt; Tag</h2>
+            <p>The <code>&lt;sub&gt;</code> tag defines subscript text, which is displayed half a character below the normal line and often rendered in a smaller font. Useful for chemical formulas, etc.</p>
+            <p><strong>Example:</strong> H<sub>2</sub>O (water molecule).</p>
+            <pre><code>H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O</code></pre>
+        </section>
+        <section id="sup">
+            <h2>&lt;sup&gt; Tag</h2>
+            <p>The <code>&lt;sup&gt;</code> tag defines superscript text, which is displayed half a character above the normal line and smaller. Useful for exponents, footnotes.</p>
+            <p><strong>Example:</strong> x<sup>2</sup> (x squared).</p>
+            <pre><code>x<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span></code></pre>
+        </section>
+        <section id="code">
+            <h2>&lt;code&gt; Tag</h2>
+            <p>The <code>&lt;code&gt;</code> tag is used for inline code snippets. It renders text in a monospaced font by default.</p>
+            <p><strong>Example:</strong> Use <code><code>&lt;code&gt;</code>printf("Hello");<code>&lt;/code&gt;</code> in C.</p>
+            <pre><code><span class="tag">&lt;code&gt;</span>printf("Hello, world!");<span class="tag">&lt;/code&gt;</span></code></pre>
+        </section>
+        <section id="pre">
+            <h2>&lt;pre&gt; Tag</h2>
+            <p>The <code>&lt;pre&gt;</code> tag defines preformatted text. Text inside this tag preserves spaces and line breaks, displayed in a monospaced font. Useful for code blocks or poems.</p>
+            <p><strong>Example:</strong></p>
+            <pre>This    is
+    preformatted text.
+It keeps   spaces and line breaks.</pre>
+            <pre><code><span class="tag">&lt;pre&gt;</span>
+This    is
+    preformatted text.
+It keeps   spaces and line breaks.
+<span class="tag">&lt;/pre&gt;</span></code></pre>
+        </section>
+        <section id="blockquote">
+            <h2>&lt;blockquote&gt; Tag</h2>
+            <p>The <code>&lt;blockquote&gt;</code> tag represents a block quotation. Browsers typically indent this content.</p>
+            <p><strong>Example:</strong></p>
+            <blockquote>"This is a quoted passage of text."</blockquote>
+            <pre><code><span class="tag">&lt;blockquote&gt;</span>This is a quoted passage of text.<span class="tag">&lt;/blockquote&gt;</span></code></pre>
+        </section>
+        <!-- Lists -->
+        <section id="ul">
+            <h2>&lt;ul&gt; Tag</h2>
+            <p>The <code>&lt;ul&gt;</code> tag defines an unordered (bulleted) list. Each list item is placed inside an <code>&lt;li&gt;</code> tag.</p>
+            <p><strong>Example:</strong></p>
+            <ul>
+                <li>First item</li>
+                <li>Second item</li>
+            </ul>
+            <pre><code><span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>First item<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Second item<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></code></pre>
+        </section>
+        <section id="ol">
+            <h2>&lt;ol&gt; Tag</h2>
+            <p>The <code>&lt;ol&gt;</code> tag defines an ordered (numbered) list. Each list item is inside <code>&lt;li&gt;</code>.</p>
+            <p><strong>Example:</strong></p>
+            <ol>
+                <li>First item</li>
+                <li>Second item</li>
+            </ol>
+            <pre><code><span class="tag">&lt;ol&gt;</span>
+  <span class="tag">&lt;li&gt;</span>First item<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Second item<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span></code></pre>
+        </section>
+        <section id="li">
+            <h2>&lt;li&gt; Tag</h2>
+            <p>The <code>&lt;li&gt;</code> tag defines a list item. It must be inside a <code>&lt;ul&gt;</code> (unordered list) or <code>&lt;ol&gt;</code> (ordered list).</p>
+            <p><strong>Example:</strong></p>
+            <ul>
+                <li>An example item</li>
+            </ul>
+            <pre><code><span class="tag">&lt;li&gt;</span>An example item<span class="tag">&lt;/li&gt;</span></code></pre>
+        </section>
+        <!-- Links & Media -->
+        <section id="a">
+            <h2>&lt;a&gt; Tag</h2>
+            <p>The <code>&lt;a&gt;</code> (anchor) tag creates a hyperlink. Use the <code>href</code> attribute to specify the link URL. It can open pages, jump to anchors, or initiate downloads.</p>
+            <p><strong>Example:</strong> <a href="https://example.com" target="_blank">Visit Example.com</a></p>
+            <pre><code><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://example.com"</span><span class="tag">&gt;</span>Visit Example<span class="tag">&lt;/a&gt;</span></code></pre>
+        </section>
+        <section id="img">
+            <h2>&lt;img&gt; Tag</h2>
+            <p>The <code>&lt;img&gt;</code> tag embeds an image. Important attributes are <code>src</code> (image URL or data) and <code>alt</code> (alternative text for accessibility). It is a void tag (no closing tag).</p>
+            <p><strong>Example:</strong></p>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAAFElEQVR4nGM8kWLEgBsw4ZEbwdIAsw8Bclvz0GkAAAAASUVORK5CYII=" alt="Sample Image" width="100">
+            <pre><code><span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"data:image/png;base64,(...)"</span> <span class="attr">alt</span>=<span class="val">"Sample Image"</span> <span class="attr">width</span>=<span class="val">"100"</span><span class="tag">&gt;</span></code></pre>
+        </section>
+        <section id="figure">
+            <h2>&lt;figure&gt; Tag</h2>
+            <p>The <code>&lt;figure&gt;</code> tag specifies self-contained content, often with a caption. It is commonly used to group an image and its caption (<code>&lt;figcaption&gt;</code>).</p>
+            <p><strong>Example:</strong></p>
+            <figure style="background: #333; padding: 10px;">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAAFElEQVR4nGM8kWLEgBsw4ZEbwdIAsw8Bclvz0GkAAAAASUVORK5CYII=" alt="Figure">
+                <figcaption>Figure 1: Sample figure with caption.</figcaption>
+            </figure>
+            <pre><code><span class="tag">&lt;figure&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"image.png"</span> <span class="attr">alt</span>=<span class="val">"Caption"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span>Caption text<span class="tag">&lt;/figcaption&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></code></pre>
+        </section>
+        <section id="figcaption">
+            <h2>&lt;figcaption&gt; Tag</h2>
+            <p>The <code>&lt;figcaption&gt;</code> tag defines a caption for a <code>&lt;figure&gt;</code> element. It should be inside the <code>&lt;figure&gt;</code> tag, providing a caption or legend for the figure.</p>
+        </section>
+        <!-- Tables -->
+        <section id="table">
+            <h2>&lt;table&gt; Tag</h2>
+            <p>The <code>&lt;table&gt;</code> element is used to create a table. It contains rows (<code>&lt;tr&gt;</code>) which contain header cells (<code>&lt;th&gt;</code>) or data cells (<code>&lt;td&gt;</code>). Tables can also include <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, and <code>&lt;caption&gt;</code> for structure and description.</p>
+            <p><strong>Example:</strong></p>
+            <table>
+                <tr><th>Name</th><th>Age</th></tr>
+                <tr><td>Alice</td><td>30</td></tr>
+                <tr><td>Bob</td><td>25</td></tr>
+            </table>
+            <pre><code><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;th&gt;</span>Age<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Alice<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>30<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Bob<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>25<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></code></pre>
+        </section>
+        <section id="tr">
+            <h2>&lt;tr&gt; Tag</h2>
+            <p>The <code>&lt;tr&gt;</code> tag defines a table row. It is used inside a <code>&lt;table&gt;</code> (or <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, etc.).</p>
+        </section>
+        <section id="td">
+            <h2>&lt;td&gt; Tag</h2>
+            <p>The <code>&lt;td&gt;</code> tag defines a standard data cell in a table row. It's used within <code>&lt;tr&gt;</code>. Cells defined by <code>&lt;td&gt;</code> are data cells.</p>
+        </section>
+        <section id="th">
+            <h2>&lt;th&gt; Tag</h2>
+            <p>The <code>&lt;th&gt;</code> tag defines a header cell in a table (typically bold and centered). It's used within <code>&lt;tr&gt;</code>, usually in the first row or within <code>&lt;thead&gt;</code>.</p>
+        </section>
+        <!-- Forms -->
+        <section id="form">
+            <h2>&lt;form&gt; Tag</h2>
+            <p>The <code>&lt;form&gt;</code> element creates an HTML form for user input. It can contain form controls like text fields, checkboxes, buttons, etc. Important attributes include <code>action</code> (URL to submit to) and <code>method</code> (GET or POST).</p>
+            <p><strong>Example:</strong></p>
+            <form style="background:#333; padding:10px;">
+                <label>Name: <input type="text" name="name"></label><br><br>
+                <label>Subscribe: <input type="checkbox" name="subscribe" checked></label><br><br>
+                <button type="submit">Submit</button>
+            </form>
+            <pre><code><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"#"</span> <span class="attr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Name: <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">name</span>=<span class="val">"name"</span><span class="tag">&gt;</span><span class="tag">&lt;/label&gt;</span><br>
+  <span class="tag">&lt;label&gt;</span>Subscribe: <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"checkbox"</span> <span class="attr">name</span>=<span class="val">"subscribe"</span> <span class="attr">checked</span><span class="tag">&gt;</span><span class="tag">&lt;/label&gt;</span><br>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></code></pre>
+        </section>
+        <section id="input">
+            <h2>&lt;input&gt; Tag</h2>
+            <p>The <code>&lt;input&gt;</code> tag creates various input controls (depending on the <code>type</code> attribute). It's a void element. Common types include <code>text</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>, <code>submit</code>, etc. Each input should have a <code>name</code> for form submission.</p>
+        </section>
+        <section id="textarea">
+            <h2>&lt;textarea&gt; Tag</h2>
+            <p>The <code>&lt;textarea&gt;</code> tag defines a multi-line text input control. Unlike <code>&lt;input&gt;</code>, it is not void and has opening and closing tags. It can contain placeholder text.</p>
+            <p><strong>Example:</strong></p>
+            <textarea rows="3" cols="40">Enter text here...</textarea>
+            <pre><code><span class="tag">&lt;textarea</span> <span class="attr">name</span>=<span class="val">"comments"</span> <span class="attr">rows</span>=<span class="val">"3"</span> <span class="attr">cols</span>=<span class="val">"40"</span><span class="tag">&gt;</span>Enter text here...<span class="tag">&lt;/textarea&gt;</span></code></pre>
+        </section>
+        <section id="button">
+            <h2>&lt;button&gt; Tag</h2>
+            <p>The <code>&lt;button&gt;</code> tag defines a clickable button. It can have types like <code>submit</code>, <code>reset</code>, or <code>button</code>. Buttons can contain text or HTML content.</p>
+            <p><strong>Example:</strong></p>
+            <button type="button">Click Me</button>
+            <pre><code><span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"button"</span><span class="tag">&gt;</span>Click Me<span class="tag">&lt;/button&gt;</span></code></pre>
+        </section>
+        <section id="select">
+            <h2>&lt;select&gt; Tag</h2>
+            <p>The <code>&lt;select&gt;</code> tag creates a drop-down list. It should contain <code>&lt;option&gt;</code> elements for each option.</p>
+            <p><strong>Example:</strong></p>
+            <label>Choose color:
+            <select>
+                <option>Red</option>
+                <option>Blue</option>
+            </select>
+            </label>
+            <pre><code><span class="tag">&lt;select&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Red<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Blue<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span></code></pre>
+        </section>
+        <section id="option">
+            <h2>&lt;option&gt; Tag</h2>
+            <p>The <code>&lt;option&gt;</code> tag defines an option in a drop-down list (<code>&lt;select&gt;</code>) or a list box. It goes inside <code>&lt;select&gt;</code> or <code>&lt;datalist&gt;</code>.</p>
+        </section>
+        <section id="label">
+            <h2>&lt;label&gt; Tag</h2>
+            <p>The <code>&lt;label&gt;</code> tag defines a label for an <code>&lt;input&gt;</code> element. Clicking a label focuses/activates its associated control. Use the <code>for</code> attribute (matching the input's <code>id</code>) to link them, or nest the input inside the label.</p>
+            <p><strong>Example:</strong></p>
+            <label for="username">Username:</label> <input type="text" id="username" name="username">
+            <pre><code><span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"username"</span><span class="tag">&gt;</span>Username:<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"username"</span> <span class="attr">name</span>=<span class="val">"username"</span><span class="tag">&gt;</span></code></pre>
+        </section>
+        <section id="fieldset">
+            <h2>&lt;fieldset&gt; Tag</h2>
+            <p>The <code>&lt;fieldset&gt;</code> tag is used to group related form controls. It usually contains a <code>&lt;legend&gt;</code> tag as a caption for the group.</p>
+            <p><strong>Example:</strong></p>
+            <fieldset style="background:#333; padding:10px;">
+                <legend>Personal Information</legend>
+                Name: <input type="text"><br>
+                Email: <input type="email"><br>
+            </fieldset>
+            <pre><code><span class="tag">&lt;fieldset&gt;</span>
+  <span class="tag">&lt;legend&gt;</span>Personal Information<span class="tag">&lt;/legend&gt;</span>
+  Name: <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span><span class="tag">&gt;</span><br>
+  Email: <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;/fieldset&gt;</span></code></pre>
+        </section>
+        <section id="legend">
+            <h2>&lt;legend&gt; Tag</h2>
+            <p>The <code>&lt;legend&gt;</code> tag defines a caption for a <code>&lt;fieldset&gt;</code>. It appears at the top of the fieldset.</p>
+        </section>
+        <!-- Semantic Layout -->
+        <section id="header">
+            <h2>&lt;header&gt; Tag</h2>
+            <p>The <code>&lt;header&gt;</code> element represents a header for a section or page. It typically contains headings, logos, or navigation for the section.</p>
+        </section>
+        <section id="nav">
+            <h2>&lt;nav&gt; Tag</h2>
+            <p>The <code>&lt;nav&gt;</code> element represents a section of navigation links (usually a menu). It is meant for primary navigation sections of a site.</p>
+        </section>
+        <section id="main">
+            <h2>&lt;main&gt; Tag</h2>
+            <p>The <code>&lt;main&gt;</code> tag represents the main content of the document. There should only be one <code>&lt;main&gt;</code> element, and it should contain content unique to the page.</p>
+        </section>
+        <section id="section">
+            <h2>&lt;section&gt; Tag</h2>
+            <p>The <code>&lt;section&gt;</code> element defines a section of content, such as a chapter, headers, footers, or any other sections of the document. It typically includes a heading.</p>
+        </section>
+        <section id="article">
+            <h2>&lt;article&gt; Tag</h2>
+            <p>The <code>&lt;article&gt;</code> element represents a self-contained composition that could stand independently, like a blog post, news article, or comment.</p>
+        </section>
+        <section id="aside">
+            <h2>&lt;aside&gt; Tag</h2>
+            <p>The <code>&lt;aside&gt;</code> element represents content that is related to the main content but separate, like a sidebar, pull quote, or group of navigation links.</p>
+        </section>
+        <section id="footer">
+            <h2>&lt;footer&gt; Tag</h2>
+            <p>The <code>&lt;footer&gt;</code> element represents a footer for a section or page, typically containing author info, copyright, links, etc.</p>
+        </section>
+        <!-- Other Elements -->
+        <section id="details">
+            <h2>&lt;details&gt; Tag</h2>
+            <p>The <code>&lt;details&gt;</code> tag specifies additional details that the user can view or hide. It creates an interactive widget that can expand/collapse.</p>
+            <p><strong>Example:</strong></p>
+            <details>
+                <summary>More info</summary>
+                <p>Hidden content revealed when expanded.</p>
+            </details>
+            <pre><code><span class="tag">&lt;details&gt;</span>
+  <span class="tag">&lt;summary&gt;</span>More info<span class="tag">&lt;/summary&gt;</span>
+  Hidden content revealed when expanded.
+<span class="tag">&lt;/details&gt;</span></code></pre>
+        </section>
+        <section id="summary">
+            <h2>&lt;summary&gt; Tag</h2>
+            <p>The <code>&lt;summary&gt;</code> tag is used inside <code>&lt;details&gt;</code> to define a visible heading for the details content. It is always shown, while the rest of the details content can be toggled.</p>
+        </section>
+    </main>
+</body>
+</html>
